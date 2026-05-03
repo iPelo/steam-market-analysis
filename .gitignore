@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+
+# Raw dataset files
+data/raw/
+
+# Clean exported datasets
+data/clean/*.csv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
+
+# VS Code local settings, optional
+.vscode/
