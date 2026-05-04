@@ -1,61 +1,88 @@
-# 🎮 Steam Market Analysis: From Messy Data to Business Insights
+# 🎮 Steam Market Analysis: Portfolio Project for Data Science Internship
 
-Welcome to my active workspace! 
+This repository is a portfolio project that demonstrates an end-to-end data cleaning workflow for Steam game data. I am using a large Kaggle-derived dataset in `data/raw/games.csv` and building a clean version for exploratory analysis and visualization.
 
-I am currently building this project to showcase an end-to-end data pipeline. My goal is to step away from "pre-cleaned toy datasets" and tackle the messy reality of raw, nested JSON data. I am analyzing the **FronkonGames Steam Dataset** (over 85,000+ games) to uncover trends in the PC gaming market, optimal pricing strategies for indie developers, and genre popularity.
-
-This README is currently acting as my personal development notebook and progress tracker. 
+The goal is to show practical data engineering, feature creation, and business-focused analysis that would be useful for a data science internship application.
 
 ---
 
-## 🎯 The Master Plan
+## 🎓 Learning Goals
 
-This project is broken down into three core phases:
+* Build real Python and `pandas` skills by working with a large Kaggle dataset.
+* Practice data cleaning, feature engineering, and dataset export for downstream analysis.
+* Learn how to turn raw Steam data into a format suitable for visualization and reporting.
+* Document the process clearly so this project can support a resume and portfolio review.
 
-1. **The Dirty Work (Data Engineering & Cleaning):** Use Python and `pandas` to untangle nested JSON objects, split comma-separated tags, engineer new features (like review-score ratios), and handle missing values. 
-2. **The Visual Story (Data Visualization):** Connect the cleaned dataset to Tableau to build interactive dashboards that answer real-world business questions.
-3. **The Presentation:** Polish this repository so it serves as a clear, professional showcase of my data skills.
+---
+
+## 🎯 Project Overview
+
+This project is structured around three phases:
+
+1. **Data Cleaning & Feature Engineering:** Use Python and `pandas` to clean the Kaggle game dataset, normalize release dates, compute review metrics, and prepare the data for analysis.
+2. **Analysis & Visualization:** Use the cleaned CSV with tools like Tableau or Python plotting to answer market questions about pricing, genres, and player interest.
+3. **Presentation & Portfolio Polish:** Document the process, include visuals, and present business insights clearly.
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Environment:** VS Code, Jupyter Notebooks, Python Virtual Environment (`venv`)
-* **Data Cleaning:** Python, `pandas`, `numpy`
-* **Visualization:** Tableau
+* **Environment:** VS Code, Jupyter Notebooks, Python
+* **Data Cleaning:** `pandas`, `numpy`
+* **Visualization:** Tableau (planned) or Python visualization libraries
 * **Version Control:** Git, GitHub
 
 ---
 
-## 🚀 Progress Tracker
-
-Here is a live look at where I am in the development process:
+## 🚀 Current Progress
 
 ### Setup & Infrastructure
 - [x] Create professional repository structure.
 - [x] Configure Python virtual environment.
-- [x] Set up strict `.gitignore` to prevent pushing 85k+ row raw data files.
-- [x] Download and connect the FronkonGames raw JSON dataset.
+- [x] Add `.gitignore` to keep large raw data files out of Git.
+- [x] Use a Kaggle-derived Steam dataset in `data/raw/games.csv` for development.
 
 ### Phase 1: Python & Pandas Cleaning
-- [ ] Load JSON data into Jupyter Notebook.
-- [ ] Explode nested dictionaries and arrays (Genres, Tags, Categories).
-- [ ] Clean pricing data (Handle "Free to Play" vs. missing values).
-- [ ] Engineer a `Review_Score_Ratio` feature.
-- [ ] Handle missing release dates and format them for time-series analysis.
-- [ ] Export final `steam_cleaned_data.csv`.
+- [x] Load Kaggle CSV into Jupyter Notebook.
+- [x] Inspect dataset shape, columns, and missing values.
+- [x] Convert release date strings to datetime format.
+- [x] Engineer a `Release year` feature.
+- [x] Compute `Total reviews` from `Positive` and `Negative` counts.
+- [x] Create `Review score ratio` to capture review sentiment.
+- [x] Create `Is free` based on price values.
+- [x] Compute `Platform counts` from Windows/Mac/Linux availability.
+- [x] Export cleaned data to `data/clean/cleaned_games.csv`.
 
-### Phase 2: Tableau Dashboards
+### Phase 2: Tableau Dashboards (planned)
 - [ ] Connect Tableau to the clean CSV.
-- [ ] Build "Hit Maker" Dashboard (Price vs. Peak Concurrent Users).
-- [ ] Build "Trend Analysis" Dashboard (Genre/Tag explosions over the last 5 years).
+- [ ] Build a dashboard for pricing vs. popularity.
+- [ ] Build a trend dashboard for genres and tags over time.
 - [ ] Publish to Tableau Public.
 
 ### Phase 3: Final Polish
-- [ ] Add Tableau Dashboard screenshots and GIFs to this README.
-- [ ] Write up "Key Business Insights" discovered during the analysis.
-- [ ] Ensure clean code comments in the Jupyter Notebook.
+- [ ] Add dashboard screenshots or GIFs to this README.
+- [ ] Write up key business insights from the analysis.
+- [ ] Clean up notebook comments and narrative for portfolio review.
 
 ---
 
-*Note: The raw datasets are ignored in this repository due to size and licensing. To replicate this environment, download the raw data from Kaggle and place it in `data/raw/`.*
+## 📁 Data Files
+
+* `data/raw/games.csv` — Kaggle-derived Steam game dataset used for cleaning.
+* `data/clean/cleaned_games.csv` — Cleaned output produced by the notebook.
+
+---
+
+## ✅ What I Learned
+
+* How to load and inspect large CSV data with `pandas`.
+* How to convert raw date strings into datetime values inside a notebook.
+* How to create new features like `Release year`, `Total reviews`, `Review score ratio`, `Is free`, and `Platform counts`.
+* How to export cleaned data for analysis and visualization.
+* How to write a project as a portfolio story while learning practical data science skills.
+
+---
+
+## Notes
+
+This repo is intended as a portfolio project, so the README and notebook are written to show the process and the skills used. The current dataset is a practical working version from Kaggle, not the original nested JSON source, because the raw data is very large and I am building the pipeline step by step.
